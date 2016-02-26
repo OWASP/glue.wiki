@@ -61,4 +61,4 @@ Verify that ZAP is accessible on the IPAddress and port 8090 above.  For example
 
 ### Step 2
 Then Step 2 is to run Pipeline to run ZAP against your target via the API: 
-    docker run --name=pipeline --rm owasp/pipeline:0.8.1 --t zap -d http://www.jemurai.com/
+    docker run --name=pipeline --rm owasp/pipeline:0.8.1 --t zap --zap-host=172.17.0.2 --zap-port=8090 --zap-api-token=... -d http://www.jemurai.com/
