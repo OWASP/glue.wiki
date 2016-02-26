@@ -24,6 +24,13 @@ We recommend using the ZAP docker image.  Pull that this way:
 You can run ZAP from docker this way: 
 `docker run -i owasp/zap2docker-stable zap-cli quick-scan --self-contained --start-options '-config api.disablekey=true' http://target`
 
+`$ docker run -i owasp/zap2docker-stable zap-cli quick-scan --self-contained --start-options '-config api.disablekey=true' http://jemurai.com
+[INFO]            Starting ZAP daemon
+[INFO]            Running a quick scan for http://jemurai.com
+[INFO]            Issues found: 0
+[INFO]            Shutting down ZAP daemon`
+
+
 For more detail, see this page:  [ZAP Docker Documentation](https://github.com/zaproxy/zaproxy/wiki/Docker)
 
 ## Pipeline
@@ -36,4 +43,3 @@ Then run it:
 For more detail, see this page:  [Pipeline Docker Setup](https://github.com/OWASP/pipeline/wiki/Docker-Setup)
 
 ## Putting it Together
-
