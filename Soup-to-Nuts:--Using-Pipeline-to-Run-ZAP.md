@@ -14,8 +14,8 @@ Then, make sure your docker container is running.  On a Mac:
 Setup environment.  On a Mac:
 `eval $(docker-machine env default)`
 
-Confirm that docker itself is working.  On a Mac: 
-`
+Confirm that docker itself is working and connecting to the container.  On a Mac: 
+`docker ps`
 
 ## ZAP
 We recommend using the ZAP docker image.  Pull that this way: 
@@ -38,8 +38,27 @@ To run Pipeline in Docker, pull it this way:
 `docker pull owasp/pipeline`
 
 Then run it: 
-`docker run —rm owasp/pipeline -h`
+`docker run -—rm owasp/pipeline -v`
+
+    $ docker run --rm owasp/pipeline:0.8.1 -v
+    Pipeline 0.8.1
 
 For more detail, see this page:  [Pipeline Docker Setup](https://github.com/OWASP/pipeline/wiki/Docker-Setup)
 
 ## Putting it Together
+When we want to run ZAP from Pipeline, we're calling the ZAP API from Pipeline.
+
+### Step 1
+So Step 1 is to get ZAP running in API mode.
+    docker run --name=zap -p 8090:8090 -i owasp/zap2docker-stable zap.sh -daemon -port 8090 -host 0.0.0.0
+
+To find the ip by hand, do the following: 
+    docker ps 
+Grab the container id for the correct image name (zap) and run: 
+    docker inspect <CONTAINER ID> | grep IPAddress
+
+Verify that ZAP is accessible on the IPAddress and port 8090 above.  For example:  https://172.17.0.2:8090/
+
+### Step 2
+Then Step 2 is to run Pipeline to run ZAP against your target via the API: 
+    docker run --name=pipeline --rm owasp/pipeline:0.8.1 --t zap -d http://www.jemurai.com/
