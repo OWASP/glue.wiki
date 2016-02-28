@@ -1,6 +1,8 @@
 # Introduction (DRAFT - NOT COMPLETE)
 This page explains how to get Pipeline to run ZAP Proxy and report results.
 
+This page is marked as DRAFT - NOT COMPLETE because the instructions conceptually work but we are running into issues actually following these steps.  Once we figure that out we'll update and remove that tagging.
+
 # Setup
 ## Docker
 We recommend using the standard docker installer for your platform.  They can be found here: [Docker Installer](https://docs.docker.com/engine/installation/)
@@ -48,7 +50,7 @@ Then run it:
 
     docker run -—rm owasp/pipeline -v
 
-    $ docker run --rm owasp/pipeline:0.8.1 -v
+    $ docker run --rm owasp/pipeline -v
     Pipeline 0.8.1
 
 For more detail, see this page:  [Pipeline Docker Setup](https://github.com/OWASP/pipeline/wiki/Docker-Setup)
@@ -81,4 +83,4 @@ Then you'll want to visit:  http://192.168.99.100:8090/
 ### Step 2
 Then Step 2 is to run Pipeline to run ZAP against your target via the API: 
 
-    docker run --name=pipeline --rm owasp/pipeline:0.8.1 --t zap --zap-host=192.168.99.100 --zap-port=8090 --zap-api-token=makeyourown -d http://www.jemurai.com
+    docker run --name=pipeline --rm owasp/pipeline --t zap --zap-host=192.168.99.100 --zap-port=8090 --zap-api-token=makeyourown -d http://www.jemurai.com
