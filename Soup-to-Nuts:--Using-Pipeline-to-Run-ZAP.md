@@ -59,7 +59,7 @@ When we want to run ZAP from Pipeline, we're calling the ZAP API from Pipeline.
 ### Step 1
 So Step 1 is to get ZAP running in API mode.
 
-    docker run -u zap -p 8090:8090 --name=zap -d owasp/zap2docker-stable zap-x.sh -daemon -port 8090 -host 0.0.0.0
+    docker run -u zap -p 8090:8090 --name=zap -d owasp/zap2docker-stable zap-x.sh -config api.key=makeyourown -daemon -port 8090 -host 0.0.0.0
     
 To find the ip by hand, do the following: 
 
@@ -70,7 +70,8 @@ Grab the container id for the correct image name (zap) and run:
     docker inspect <CONTAINER ID> | grep IPAddress
 
 Verify that ZAP is accessible on the IPAddress and port 8090 above.  For example:  https://172.17.0.2:8090/
-Note:  on Mac, you will need to use:  
+
+Note:  on Mac, you will need to use the container IP:  
     
     docker-machine ip default
     192.168.99.100
@@ -80,4 +81,4 @@ Then you'll want to visit:  http://192.168.99.100:8090/
 ### Step 2
 Then Step 2 is to run Pipeline to run ZAP against your target via the API: 
 
-    docker run --name=pipeline --rm owasp/pipeline:0.8.1 --t zap --zap-host=192.168.99.100 --zap-port=8090 --zap-api-token=... -d http://www.jemurai.com
+    docker run --name=pipeline --rm owasp/pipeline:0.8.1 --t zap --zap-host=192.168.99.100 --zap-port=8090 --zap-api-token=makeyourown -d http://www.jemurai.com
