@@ -83,4 +83,10 @@ Then you'll want to visit:  http://192.168.99.100:8090/
 ### Step 2
 Then Step 2 is to run Pipeline to run ZAP against your target via the API: 
 
-    docker run --name=pipeline --rm owasp/pipeline --t zap --zap-host=192.168.99.100 --zap-port=8090 --zap-api-token=makeyourown -d http://www.jemurai.com
+    docker run --name=pipeline --rm owasp/pipeline:0.8.5 -t zap --zap-host=192.168.99.100 --zap-port=8090 --zap-api-token=makeyourown -d http://www.jemurai.com
+
+## TODO
+
+To make this more useful, there are a couple of outstanding items: 
+* A filter to reduce ZAP output to one alert per finding.  (X-Frame-Options once, instead of for every page)
+* Revisit whether we should clear existing findings for a domain before running the next scan.
