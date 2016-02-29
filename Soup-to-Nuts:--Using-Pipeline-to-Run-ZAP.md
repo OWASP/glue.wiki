@@ -1,7 +1,5 @@
-# Introduction (DRAFT - NOT COMPLETE)
+# Introduction
 This page explains how to get Pipeline to run ZAP Proxy and report results.
-
-This page is marked as DRAFT - NOT COMPLETE because the instructions conceptually work but we are running into issues actually following these steps.  Once we figure that out we'll update and remove that tagging.
 
 # Setup
 ## Docker
