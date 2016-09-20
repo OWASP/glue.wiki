@@ -2,8 +2,23 @@
 
 The OWASP Glue Project implements JIRA integration in order to streamline working directly in the tools that developers are using day to day to track their work.
 
-## C
+## Command Line Switches
 
+First, to make Glue know that you want to push issues to JIRA at all, use the format switch.
+`glue -f jira`
+
+Now we need to tell glue where JIRA is and how to connect.
+
+We do this with command line options as follows:
+glue -f jira --jira-api-url myjira.atlassian.net --jira-api-context '' --jira-username youruser --jira-password password --jira-project THE_JIRA_PROJECT_YOU_WANT_ISSUES_IN
+
+### The Help Documentation
+    `JIRA options:`
+        `--jira-api-url URL           Specify the jira rest api endpoint. Eg. jemurai.atlassian.net.`
+        `--jira-api-context CONTEXT   Specify the context (part after the base url if existing) for the rest api endpoint.  Defaults to empty.`
+        `--jira-username USER         Specify the user to get to Jira.  (To be used for basic authentication - be sure it is HTTPS)`
+        `--jira-password PASSWORD     Specify the password to use to get to Jira.`
+        `--jira-project PROJECT       Specify the jira project to create issues in. If issue looks like APPS-13, this should be APPS.`
 
 ## Internals
 
