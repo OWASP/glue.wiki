@@ -1,5 +1,12 @@
 # General Usage
-First we want to make sure docker is running and configured in our shell:
+
+## Initial Setup
+First we need to make sure we have docker set up properly.
+
+`docker-machine create --driver virtualbox default`
+
+## Setup
+We want to make sure docker is running and configured in our shell:
 
 `docker-machine start default`
 
