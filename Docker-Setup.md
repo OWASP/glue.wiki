@@ -1,16 +1,35 @@
+# General Usage
+`docker-machine start default`
+
+## Building the Docker Image
+To build the docker image: 
+`cd docker/glue`
+`./build.sh`
+
+The build script builds the docker image from scratch.
+
+## Running the Docker Image
+
+`docker pull owasp/glue:0.9.0`
+
+
+# Handy Items
 ## Docker Machine Setup
 
-    docker-machine create -d virtualbox --virtualbox-boot2docker-url=https://github.com/AkihiroSuda/boot2docker/releases/download/v1.9.1-fix1/boot2docker-v1.9.1-fix1.iso --virtualbox-disk-space 20000 patched
-    eval $(docker-machine env patched)
+`docker-machine create -d virtualbox --virtualbox-boot2docker-url=https://github.com/AkihiroSuda/boot2docker/releases/download/v1.9.1-fix1/boot2docker-v1.9.1-fix1.iso --virtualbox-disk-space 20000 patched`
+`eval $(docker-machine env patched)`
 
 ## Removing Images
 
-    docker ps -q -a | xargs docker rm
-    docker images -q | xargs docker rmi
+`docker ps -q -a | xargs docker rm`
+`docker images -q | xargs docker rmi`
 
-## Docker Shell in Pipeline Image
+# Running
+## Docker Shell in Glue Image
 
-    docker run -i -t --entrypoint=/bin/bash owasp/pipeline:0.8
+Running Glue by hand from the docker image is great for debugging and gives you the tools it is going to use already set up.
+
+`docker run -i -t --entrypoint=/bin/bash owasp/glue:0.9`
 
 ## Docker Important Flags
     --rm  removes the image after it has completed which is typical case with pipeline.
