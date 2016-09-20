@@ -10,7 +10,7 @@ First, to make Glue knows that you want to push issues to JIRA at all, use the f
 Now we need to tell glue where JIRA is and how to connect.
 
 We do this with command line options as follows:
-glue -f jira --jira-api-url myjira.atlassian.net --jira-api-context '' --jira-username youruser --jira-password password --jira-project THE_JIRA_PROJECT_YOU_WANT_ISSUES_IN
+`glue -f jira --jira-api-url myjira.atlassian.net --jira-api-context '' --jira-username youruser --jira-password password --jira-project THE_JIRA_PROJECT_YOU_WANT_ISSUES_IN`
 
 ### The Help Documentation
     `JIRA options:`
