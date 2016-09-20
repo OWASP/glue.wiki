@@ -10,6 +10,7 @@ First, to make Glue knows that you want to push issues to JIRA at all, use the f
 Now we need to tell glue where JIRA is and how to connect.
 
 We do this with command line options as follows:
+
 `glue -f jira --jira-api-url myjira.atlassian.net --jira-api-context '' --jira-username youruser --jira-password password --jira-project THE_JIRA_PROJECT_YOU_WANT_ISSUES_IN`
 
 ### The Help Documentation
@@ -25,3 +26,7 @@ We do this with command line options as follows:
 The JIRA integration is implemented through two main mechanisms:
 1.  The reporter (lib/glue/reporters/jira_reporter.rb)
 1.  The filter (lib/glue/filters/jira_one_time_filter.rb)
+
+The reporter is what pushes the issue to JIRA.  It just processes findings and uses the jira-ruby gem to push them to the JIRA instance.
+
+The filter checks if an issue already exists in JIRA.  Foundationally, we want every finding to have a strong fingerprint and this is used to prevent duplicating issues.
