@@ -24,6 +24,7 @@ We do this with command line options as follows:
 ## Internals
 
 The JIRA integration is implemented through two main mechanisms:
+
 1.  The reporter (lib/glue/reporters/jira_reporter.rb)
 1.  The filter (lib/glue/filters/jira_one_time_filter.rb)
 
