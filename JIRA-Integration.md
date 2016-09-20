@@ -4,7 +4,7 @@ The OWASP Glue Project implements JIRA integration in order to streamline workin
 
 ## Command Line Switches
 
-First, to make Glue know that you want to push issues to JIRA at all, use the format switch.
+First, to make Glue knows that you want to push issues to JIRA at all, use the format switch.
 `glue -f jira`
 
 Now we need to tell glue where JIRA is and how to connect.
