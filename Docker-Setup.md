@@ -2,6 +2,7 @@
 First we want to make sure docker is running and configured in our shell:
 
 `docker-machine start default`
+
 `eval $(docker-machine env default)`
 
 * Note that we used a patched docker machine, but don't believe that to be necessary any longer.
@@ -10,6 +11,7 @@ First we want to make sure docker is running and configured in our shell:
 To build the docker image: 
 
 `cd docker/glue`
+
 `./build.sh`
 
 The build script builds the docker image from scratch.
@@ -22,11 +24,13 @@ The build script builds the docker image from scratch.
 ## Docker Machine Setup
 
 `docker-machine create -d virtualbox --virtualbox-boot2docker-url=https://github.com/AkihiroSuda/boot2docker/releases/download/v1.9.1-fix1/boot2docker-v1.9.1-fix1.iso --virtualbox-disk-space 20000 patched`
+
 `eval $(docker-machine env patched)`
 
 ## Removing Images
 
 `docker ps -q -a | xargs docker rm`
+
 `docker images -q | xargs docker rmi`
 
 # Running
