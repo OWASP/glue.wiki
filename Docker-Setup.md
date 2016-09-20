@@ -1,8 +1,14 @@
 # General Usage
+First we want to make sure docker is running and configured in our shell:
+
 `docker-machine start default`
+`eval $(docker-machine env default)`
+
+* Note that we used a patched docker machine, but don't believe that to be necessary any longer.
 
 ## Building the Docker Image
 To build the docker image: 
+
 `cd docker/glue`
 `./build.sh`
 
@@ -10,8 +16,7 @@ The build script builds the docker image from scratch.
 
 ## Running the Docker Image
 
-`docker pull owasp/glue:0.9.0`
-
+`docker run owasp/glue:0.9.0`
 
 # Handy Items
 ## Docker Machine Setup
