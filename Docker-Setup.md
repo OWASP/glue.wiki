@@ -28,11 +28,9 @@ The build script builds the docker image from scratch.
 `docker run owasp/glue:0.9.0`
 
 # Handy Items
-## Docker Machine Setup
+## Docker Machine Update
 
-`docker-machine create -d virtualbox --virtualbox-boot2docker-url=https://github.com/AkihiroSuda/boot2docker/releases/download/v1.9.1-fix1/boot2docker-v1.9.1-fix1.iso --virtualbox-disk-space 20000 patched`
-
-`eval $(docker-machine env patched)`
+`docker-machine upgrade default`
 
 ## Removing Images
 
