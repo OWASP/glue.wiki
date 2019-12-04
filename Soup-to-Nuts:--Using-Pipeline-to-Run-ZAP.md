@@ -1,5 +1,5 @@
 # Introduction
-This page explains how to get Pipeline to run ZAP Proxy and report results.
+This page explains how to get Glue to run ZAP Proxy and report results.
 
 # Setup
 ## Docker
@@ -39,22 +39,22 @@ You can run ZAP from docker this way:
 
 For more detail, see this page:  [ZAP Docker Documentation](https://github.com/zaproxy/zaproxy/wiki/Docker)
 
-## Pipeline
-To run Pipeline in Docker, pull it this way: 
+## Glue
+To run Glue in Docker, pull it this way: 
 
-    docker pull owasp/pipeline
+    docker pull owasp/glue
 
 Then run it: 
 
-    docker run -—rm owasp/pipeline -v
+    docker run -—rm owasp/glue -v
 
-    $ docker run --rm owasp/pipeline -v
-    Pipeline 0.8.1
+    $ docker run --rm owasp/glue -v
+    Glue 0.8.1
 
-For more detail, see this page:  [Pipeline Docker Setup](https://github.com/OWASP/pipeline/wiki/Docker-Setup)
+For more detail, see this page:  [Glue Docker Setup](https://github.com/OWASP/glue/wiki/Docker-Setup)
 
 ## Putting it Together
-When we want to run ZAP from Pipeline, we're calling the ZAP API from Pipeline.
+When we want to run ZAP from Glue, we're calling the ZAP API from Glue.
 
 ### Step 1
 So Step 1 is to get ZAP running in API mode.
@@ -79,9 +79,9 @@ Note:  on Mac, you will need to use the container IP:
 Then you'll want to visit:  http://192.168.99.100:8090/
 
 ### Step 2
-Then Step 2 is to run Pipeline to run ZAP against your target via the API: 
+Then Step 2 is to run Glue to run ZAP against your target via the API: 
 
-    docker run --name=pipeline --rm owasp/pipeline:0.8.5 -t zap --zap-host=192.168.99.100 --zap-port=8090 --zap-api-token=makeyourown -d http://www.jemurai.com
+    docker run --name=glue --rm owasp/glue -t zap --zap-host=192.168.99.100 --zap-port=8090 --zap-api-token=makeyourown -d http://www.jemurai.com
 
 ## TODO
 
